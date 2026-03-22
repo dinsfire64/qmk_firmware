@@ -53,7 +53,10 @@ static uint32_t last_activity_timer  = 0;
 static bool     rgb_lighting_enabled = true;
 
 #define MINUTES_TO_MS(ms) ((ms) * 60UL * 1000UL)
-#define RGB_SLEEP_TIMER (MINUTES_TO_MS(15))
+#define RGB_SLEEP_TIMER (MINUTES_TO_MS(60))
+
+// note: qmk compile -kb redragon/k717 -km din
+// note: qmk flash -kb redragon/k717 -km din
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed) {
@@ -82,6 +85,10 @@ bool rgb_matrix_indicators_user(void) {
         rgb_matrix_set_color(28, 255, 0, 0); // Caps Lock red
     } else {
         rgb_matrix_set_color(28, STATIC_MODS_COLOR); // caps
+    }
+
+    if (host_keyboard_led_state().scroll_lock) {
+        rgb_matrix_set_color(51, 255, 0, 0); // scroll lock red
     }
 
     rgb_matrix_set_color(0, STATIC_MODS_COLOR); // esc
